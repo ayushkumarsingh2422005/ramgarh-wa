@@ -73,8 +73,13 @@ export async function processChatbotMessage(
             delete userFlowState[phoneNumber];
         }
 
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || '';
-        const logoUrl = baseUrl ? `${baseUrl}/ramgarh%20police%20logo.jpeg` : undefined;
+        // WhatsApp only loads header images from a public HTTPS URL (same host as your deployed app).
+        // File must exist under /public — currently ramgarh police logo.png (spaces → %20).
+        const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || '').replace(/\/$/, '');
+        const logoUrl =
+            baseUrl.startsWith('https://')
+                ? `${baseUrl}/ramgarh%20police%20logo.png`
+                : undefined;
 
         return {
             type: 'buttons',
