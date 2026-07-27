@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ramgarh Police WhatsApp Assistant",
-  description: "Official WhatsApp assistant for Ramgarh (रामगढ़) Police, Jharkhand.",
+  title: "Jamshedpur Police WhatsApp Assistant",
+  description: "Official WhatsApp assistant for Jamshedpur (जामशेदपुर) Police, Jharkhand.",
 };
 
 export default function RootLayout({

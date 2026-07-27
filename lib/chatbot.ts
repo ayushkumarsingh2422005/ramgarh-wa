@@ -74,17 +74,17 @@ export async function processChatbotMessage(
         }
 
         // WhatsApp only loads header images from a public HTTPS URL (same host as your deployed app).
-        // File must exist under /public — currently ramgarh police logo.png (spaces → %20).
+        // File must exist under /public — currently jamshedpur police logo.png (spaces → %20).
         const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || '').replace(/\/$/, '');
         const logoUrl =
             baseUrl.startsWith('https://')
-                ? `${baseUrl}/ramgarh%20police%20logo.png`
+                ? `${baseUrl}/jamshedpur%20police%20logo.png`
                 : undefined;
 
         return {
             type: 'buttons',
             headerImageUrl: logoUrl,
-            bodyText: `*Welcome to Ramgarh Police Official WhatsApp Chatbot*\n*रामगढ़ पुलिस आधिकारिक व्हाट्सएप चैटबॉट में आपका स्वागत है*\n\n🚨 *Important Contacts / महत्वपूर्ण नंबर:*\n📞 Emergency / आपातकाल: 112\n📞 District Police (SP Office) / जिला पुलिस (एसपी कार्यालय): +919431706113\n📞 Cyber Crime / साइबर अपराध: 1930\n📞 SP Office (landline) / एसपी कार्यालय: 06553-261401\n\nPlease select your official language:\nकृपया अपनी आधिकारिक भाषा चुनें:`,
+            bodyText: `*Welcome to Jamshedpur Police Official WhatsApp Chatbot*\n*जामशेदपुर पुलिस आधिकारिक व्हाट्सएप चैटबॉट में आपका स्वागत है*\n\n🚨 *Important Contacts / महत्वपूर्ण नंबर:*\n📞 Emergency / आपातकाल: 112\n📞 District Police (SSP Office) / जिला पुलिस (एसएसपी कार्यालय): +919431706480\n📞 Cyber Crime / साइबर अपराध: 1930\n📞 SSP Office (landline) / एसएसपी कार्यालय: 0657-2431006\n\nPlease select your official language:\nकृपया अपनी आधिकारिक भाषा चुनें:`,
             buttons: [
                 { id: 'lang_english', title: 'English' },
                 { id: 'lang_hindi', title: 'हिंदी' },
@@ -192,9 +192,9 @@ async function showDisclaimerAndContacts(
     let message = '';
 
     if (language === 'english') {
-        message = `✅ *You have selected English language.*\n\nWe will provide you with information about Ramgarh Police services in this language.\n\n`;
+        message = `✅ *You have selected English language.*\n\nWe will provide you with information about Jamshedpur Police services in this language.\n\n`;
         message += `⚠️ *BEWARE:* Unauthorized WhatsApp chatbots may ask for personal details, links, or downloads. These can be SCAMS! Report immediately on *1930*.\n\n`;
-        message += `📋 *Disclaimer:* This WhatsApp Chatbot is only for Ramgarh Police. For *URGENT* matters, visit nearest police station or call *112* or District Police (SP Office) on *9431706113*.\n\n`;
+        message += `📋 *Disclaimer:* This WhatsApp Chatbot is only for Jamshedpur Police. For *URGENT* matters, visit nearest police station or call *112* or District Police (SSP Office) on *9431706480*.\n\n`;
         message += `📞 *Police Station Contact Numbers:*\n\n`;
 
         stations.forEach((station, index) => {
@@ -204,9 +204,9 @@ async function showDisclaimerAndContacts(
         message += `\n\nPlease select a service from the menu below.`;
         message += `\n\n_Powered by DigiCraft Innovation Pvt. Ltd._`;
     } else {
-        message = `✅ *आपने हिंदी भाषा का चयन किया है।*\n\nहम आपको इस भाषा में रामगढ़ पुलिस सेवाओं के बारे में जानकारी प्रदान करेंगे।\n\n`;
+        message = `✅ *आपने हिंदी भाषा का चयन किया है।*\n\nहम आपको इस भाषा में जामशेदपुर पुलिस सेवाओं के बारे में जानकारी प्रदान करेंगे।\n\n`;
         message += `⚠️ *सावधान:* अनधिकृत व्हाट्सएप चैटबॉट व्यक्तिगत विवरण, लिंक या डाउनलोड मांग सकते हैं। ये घोटाले हो सकते हैं! तुरंत *1930* पर रिपोर्ट करें।\n\n`;
-        message += `📋 *अस्वीकरण:* यह व्हाट्सएप चैटबॉट केवल रामगढ़ पुलिस के लिए है। *तत्काल* मामलों के लिए, निकटतम पुलिस स्टेशन पर जाएं या *112* या जिला पुलिस (एसपी कार्यालय) *9431706113* पर कॉल करें।\n\n`;
+        message += `📋 *अस्वीकरण:* यह व्हाट्सएप चैटबॉट केवल जामशेदपुर पुलिस के लिए है। *तत्काल* मामलों के लिए, निकटतम पुलिस स्टेशन पर जाएं या *112* या जिला पुलिस (एसएसपी कार्यालय) *9431706480* पर कॉल करें।\n\n`;
         message += `📞 *पुलिस स्टेशन संपर्क नंबर:*\n\n`;
 
         stations.forEach((station, index) => {
@@ -480,8 +480,8 @@ async function getLocationService(phoneNumber: string, language: 'english' | 'hi
     const { sendLocationRequest } = await import('./whatsapp');
 
     const bodyText = language === 'english'
-        ? `📍 *Find Your Nearest Police Station*\n\nTo help you find the nearest police station, please share your current location by clicking the button below.\n\nYour location will only be used to find the closest station in Ramgarh district.`
-        : `📍 *अपना निकटतम पुलिस स्टेशन खोजें*\n\nआपको निकटतम पुलिस स्टेशन खोजने में मदद करने के लिए, कृपया नीचे दिए गए बटन पर क्लिक करके अपना वर्तमान स्थान साझा करें।\n\nआपके स्थान का उपयोग केवल रामगढ़ जिले में निकटतम स्टेशन खोजने के लिए किया जाएगा।`;
+        ? `📍 *Find Your Nearest Police Station*\n\nTo help you find the nearest police station, please share your current location by clicking the button below.\n\nYour location will only be used to find the closest station in Jamshedpur district.`
+        : `📍 *अपना निकटतम पुलिस स्टेशन खोजें*\n\nआपको निकटतम पुलिस स्टेशन खोजने में मदद करने के लिए, कृपया नीचे दिए गए बटन पर क्लिक करके अपना वर्तमान स्थान साझा करें।\n\nआपके स्थान का उपयोग केवल जामशेदपुर जिले में निकटतम स्टेशन खोजने के लिए किया जाएगा।`;
 
     await sendLocationRequest({
         to: phoneNumber,
@@ -745,38 +745,38 @@ async function handleSubServiceSelection(
             hindi: `📝 *अन्य चरित्र सत्यापन समस्याएं*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* नाम\n*पंक्ति 2:* आवेदन संख्या\n*पंक्ति 3:* आवेदन तिथि\n*पंक्ति 4:* संबंधित पुलिस स्टेशन\n*पंक्ति 5:* समस्या विवरण\n\n*उदाहरण:*\nसुनील वर्मा\nCH12345\n12/03/2026\nनगर थाना\nआवेदन में नाम की वर्तनी गलत है\n\nकृपया विवरण के साथ उत्तर दें।`,
         },
         sub_petition_not_visited: {
-            english: `📝 *Police Did Not Visit - Petition*\n\nPlease provide (one per line):\n\n*Line 1:* Your Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Concerned Police Station\n*Line 6:* Issue Details\n\n*Example:*\nAmit Singh\nRakesh Singh\nWard 5, Ramgarh\n9876543210\nTown Thana\nPolice did not visit regarding my petition filed 5 days ago\n\nPlease reply with all details.`,
-            hindi: `📝 *पुलिस नहीं आई - याचिका*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* आपका नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* संबंधित पुलिस स्टेशन\n*पंक्ति 6:* समस्या विवरण\n\n*उदाहरण:*\nअमित सिंह\nराकेश सिंह\nवार्ड 5, रामगढ़\n9876543210\nनगर थाना\n5 दिन पहले दायर याचिका के संबंध में पुलिस नहीं आई\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
+            english: `📝 *Police Did Not Visit - Petition*\n\nPlease provide (one per line):\n\n*Line 1:* Your Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Concerned Police Station\n*Line 6:* Issue Details\n\n*Example:*\nAmit Singh\nRakesh Singh\nWard 5, Bistupur, Jamshedpur\n9876543210\nBistupur Thana\nPolice did not visit regarding my petition filed 5 days ago\n\nPlease reply with all details.`,
+            hindi: `📝 *पुलिस नहीं आई - याचिका*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* आपका नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* संबंधित पुलिस स्टेशन\n*पंक्ति 6:* समस्या विवरण\n\n*उदाहरण:*\nअमित सिंह\nराकेश सिंह\nवार्ड 5, बिस्तुपुर, जामशेदपुर\n9876543210\nबिस्तुपुर थाना\n5 दिन पहले दायर याचिका के संबंध में पुलिस नहीं आई\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
         },
         sub_petition_not_satisfied: {
-            english: `📝 *Not Satisfied with Police Response*\n\nPlease provide (one per line):\n\n*Line 1:* Your Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Police Station\n*Line 6:* Reason for Dissatisfaction\n\n*Example:*\nVikash Yadav\nSuresh Yadav\nPatratu, Ramgarh\n9876543211\nPatratu Thana\nThe investigation was closed without taking my statement\n\nPlease reply with all details.`,
-            hindi: `📝 *पुलिस की प्रतिक्रिया से संतुष्ट नहीं*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* आपका नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* पुलिस स्टेशन\n*पंक्ति 6:* असंतोष का कारण\n\n*उदाहरण:*\nविकाश यादव\nसुरेश यादव\nपतरातु, रामगढ़\n9876543211\nपतरातु थाना\nमेरा बयान लिए बिना जांच बंद कर दी गई\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
+            english: `📝 *Not Satisfied with Police Response*\n\nPlease provide (one per line):\n\n*Line 1:* Your Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Police Station\n*Line 6:* Reason for Dissatisfaction\n\n*Example:*\nVikash Yadav\nSuresh Yadav\nSakchi, Jamshedpur\n9876543211\nSakchi Thana\nThe investigation was closed without taking my statement\n\nPlease reply with all details.`,
+            hindi: `📝 *पुलिस की प्रतिक्रिया से संतुष्ट नहीं*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* आपका नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* पुलिस स्टेशन\n*पंक्ति 6:* असंतोष का कारण\n\n*उदाहरण:*\nविकाश यादव\nसुरेश यादव\nसक्ची, जामशेदपुर\n9876543211\nसक्ची थाना\nमेरा बयान लिए बिना जांच बंद कर दी गई\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
         },
         sub_petition_other: {
-            english: `📝 *Other Petition Issues*\n\nPlease provide (one per line):\n\n*Line 1:* Your Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Police Station\n*Line 6:* Issue Details\n\n*Example:*\nNeha Kumari\nManoj Prasad\nGola\n9876543212\nGola Thana\nNeed an update on the status of my petition\n\nPlease reply with all details.`,
-            hindi: `📝 *अन्य याचिका समस्याएं*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* आपका नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* पुलिस स्टेशन\n*पंक्ति 6:* समस्या विवरण\n\n*उदाहरण:*\nनेहा कुमारी\nमनोज प्रसाद\nगोला\n9876543212\nगोला थाना\nमुझे अपनी याचिका की स्थिति का अपडेट चाहिए\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
+            english: `📝 *Other Petition Issues*\n\nPlease provide (one per line):\n\n*Line 1:* Your Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Police Station\n*Line 6:* Issue Details\n\n*Example:*\nNeha Kumari\nManoj Prasad\nKadma\n9876543212\nKadma Thana\nNeed an update on the status of my petition\n\nPlease reply with all details.`,
+            hindi: `📝 *अन्य याचिका समस्याएं*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* आपका नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* पुलिस स्टेशन\n*पंक्ति 6:* समस्या विवरण\n\n*उदाहरण:*\nनेहा कुमारी\nमनोज प्रसाद\nकडमा\n9876543212\nकडमा थाना\nमुझे अपनी याचिका की स्थिति का अपडेट चाहिए\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
         },
         sub_traffic_jam: {
-            english: `🚦 *Report Traffic Jam*\n\nPlease provide (one per line):\n\n*Line 1:* Your Name\n*Line 2:* Mobile Number\n*Line 3:* Traffic Jam Location\n*Line 4:* Remarks\n\n*Example:*\nRajeev Kumar\n9876543213\nTower Chowk\nHeavy traffic congestion for the last hour\n\nPlease reply with all details.`,
-            hindi: `🚦 *ट्रैफ़िक जाम रिपोर्ट*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* आपका नाम\n*पंक्ति 2:* मोबाइल नंबर\n*पंक्ति 3:* ट्रैफ़िक जाम का स्थान\n*पंक्ति 4:* टिप्पणी\n\n*उदाहरण:*\nराजीव कुमार\n9876543213\nटावर चौक\nपिछले एक घंटे से भारी ट्रैफ़िक जाम है\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
+            english: `🚦 *Report Traffic Jam*\n\nPlease provide (one per line):\n\n*Line 1:* Your Name\n*Line 2:* Mobile Number\n*Line 3:* Traffic Jam Location\n*Line 4:* Remarks\n\n*Example:*\nRajeev Kumar\n9876543213\nSakchi Golchakkar\nHeavy traffic congestion for the last hour\n\nPlease reply with all details.`,
+            hindi: `🚦 *ट्रैफ़िक जाम रिपोर्ट*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* आपका नाम\n*पंक्ति 2:* मोबाइल नंबर\n*पंक्ति 3:* ट्रैफ़िक जाम का स्थान\n*पंक्ति 4:* टिप्पणी\n\n*उदाहरण:*\nराजीव कुमार\n9876543213\nसक्ची गोलचक्कर\nपिछले एक घंटे से भारी ट्रैफ़िक जाम है\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
         },
         sub_traffic_challan: {
             english: `🚦 *Traffic Challan Issues*\n\nYou can pay online at: www.echallan.parivahan.gov.in\n\nTo report an issue, please provide (one per line):\n\n*Line 1:* Name\n*Line 2:* Mobile Number\n*Line 3:* Challan Number\n*Line 4:* Issue Details\n\n*Example:*\nSanjay Gupta\n9876543214\nJH12345678\nI was wearing a helmet but still got a challan\n\nPlease reply with details.`,
             hindi: `🚦 *ट्रैफ़िक चालान मुद्दे*\n\nआप ऑनलाइन भुगतान कर सकते हैं: www.echallan.parivahan.gov.in\n\nसमस्या रिपोर्ट करने के लिए, कृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* नाम\n*पंक्ति 2:* मोबाइल नंबर\n*पंक्ति 3:* चालान नंबर\n*पंक्ति 4:* समस्या विवरण\n\n*उदाहरण:*\nसंजय गुप्ता\n9876543214\nJH12345678\nमैंने हेलमेट पहना था फिर भी चालान कट गया\n\nकृपया विवरण के साथ उत्तर दें।`,
         },
         sub_traffic_other: {
-            english: `🚦 *Other Traffic Issues*\n\nPlease provide (one per line):\n\n*Line 1:* Name\n*Line 2:* Mobile Number\n*Line 3:* Interested Police Station\n*Line 4:* Issue Details\n\n*Example:*\nPooja Dey\n9876543215\nTraffic Thana\nA traffic light is not functioning at Bajrangbali Chowk\n\nPlease reply with details.`,
-            hindi: `🚦 *अन्य यातायात समस्याएं*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* नाम\n*पंक्ति 2:* मोबाइल नंबर\n*पंक्ति 3:* संबंधित पुलिस स्टेशन\n*पंक्ति 4:* समस्या विवरण\n\n*उदाहरण:*\nपूजा डे\n9876543215\nयातायात थाना\nबजरंगबली चौक पर ट्रैफिक लाइट काम नहीं कर रही है\n\nकृपया विवरण के साथ उत्तर दें।`,
+            english: `🚦 *Other Traffic Issues*\n\nPlease provide (one per line):\n\n*Line 1:* Name\n*Line 2:* Mobile Number\n*Line 3:* Interested Police Station\n*Line 4:* Issue Details\n\n*Example:*\nPooja Dey\n9876543215\nTraffic Thana\nA traffic light is not functioning at Bistupur Chowk\n\nPlease reply with details.`,
+            hindi: `🚦 *अन्य यातायात समस्याएं*\n\nकृपया प्रदान करें (प्रति पंक्ति एक):\n\n*पंक्ति 1:* नाम\n*पंक्ति 2:* मोबाइल नंबर\n*पंक्ति 3:* संबंधित पुलिस स्टेशन\n*पंक्ति 4:* समस्या विवरण\n\n*उदाहरण:*\nपूजा डे\n9876543215\nयातायात थाना\nबिस्तुपुर चौक पर ट्रैफिक लाइट काम नहीं कर रही है\n\nकृपया विवरण के साथ उत्तर दें।`,
         },
         // sub_lost_mobile is handled separately above — redirects to CEIR portal
         sub_lost_mobile_not_satisfied: {
-            english: `📱 *Not Satisfied with Police Action*\n\nIf you're not satisfied with police action on your lost mobile, please reply with:\n\n*Line 1:* Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Lost Mobile Number\n*Line 6:* Concerned Police Station\n\n*Example:*\nSanjay Sharma\nRahul Sharma\nRamgarh Cantonment\n9876543210\n9876543211\nTown Thana\n\nPlease reply with all details.`,
-            hindi: `📱 *पुलिस कार्रवाई से संतुष्ट नहीं*\n\nयदि आप पुलिस कार्रवाई से संतुष्ट नहीं हैं, तो कृपया निम्नलिखित के साथ उत्तर दें:\n\n*पंक्ति 1:* नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* खोया मोबाइल नंबर\n*पंक्ति 6:* संबंधित पुलिस स्टेशन\n\n*उदाहरण:*\nसंजय शर्मा\nराहुल शर्मा\nरामगढ़ छावनी\n9876543210\n9876543211\nनगर थाना\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
+            english: `📱 *Not Satisfied with Police Action*\n\nIf you're not satisfied with police action on your lost mobile, please reply with:\n\n*Line 1:* Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Lost Mobile Number\n*Line 6:* Concerned Police Station\n\n*Example:*\nSanjay Sharma\nRahul Sharma\nSonari, Jamshedpur\n9876543210\n9876543211\nSonari Thana\n\nPlease reply with all details.`,
+            hindi: `📱 *पुलिस कार्रवाई से संतुष्ट नहीं*\n\nयदि आप पुलिस कार्रवाई से संतुष्ट नहीं हैं, तो कृपया निम्नलिखित के साथ उत्तर दें:\n\n*पंक्ति 1:* नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* खोया मोबाइल नंबर\n*पंक्ति 6:* संबंधित पुलिस स्टेशन\n\n*उदाहरण:*\nसंजय शर्मा\nराहुल शर्मा\nसोनारी, जामशेदपुर\n9876543210\n9876543211\nसोनारी थाना\n\nकृपया सभी विवरण के साथ उत्तर दें।`,
         },
         // sub_cyber is handled separately above — redirects to cybercrime.gov.in / helpline 1930
         sub_cyber_other: {
-            english: `💻 *Other Cyber Issues*\n\nIf you have other cyber-related issues, please reply with:\n\n*Line 1:* Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Police Station\n*Line 6:* Issue Details\n\n*Example:*\nKamal Roy\nBijay Roy\nRamgarh Town\n9876543210\nCyber Thana\nQuery regarding social media hack\n\nPlease reply with details.`,
-            hindi: `💻 *अन्य साइबर मुद्दे*\n\nयदि आपके पास अन्य साइबर संबंधी मुद्दे हैं, तो कृपया उत्तर दें:\n\n*पंक्ति 1:* नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* पुलिस स्टेशन\n*पंक्ति 6:* मुद्दे का विवरण\n\n*उदाहरण:*\nकमल रॉय\nबिजय रॉय\nरामगढ़ नगर\n9876543210\nसाइबर थाना\nसोशल मीडिया हैक के संबंध में प्रश्न\n\nकृपया विवरण के साथ उत्तर दें।`,
+            english: `💻 *Other Cyber Issues*\n\nIf you have other cyber-related issues, please reply with:\n\n*Line 1:* Name\n*Line 2:* Father's Name\n*Line 3:* Address\n*Line 4:* Mobile Number\n*Line 5:* Police Station\n*Line 6:* Issue Details\n\n*Example:*\nKamal Roy\nBijay Roy\nTelco Colony, Jamshedpur\n9876543210\nCyber Thana\nQuery regarding social media hack\n\nPlease reply with details.`,
+            hindi: `💻 *अन्य साइबर मुद्दे*\n\nयदि आपके पास अन्य साइबर संबंधी मुद्दे हैं, तो कृपया उत्तर दें:\n\n*पंक्ति 1:* नाम\n*पंक्ति 2:* पिता का नाम\n*पंक्ति 3:* पता\n*पंक्ति 4:* मोबाइल नंबर\n*पंक्ति 5:* पुलिस स्टेशन\n*पंक्ति 6:* मुद्दे का विवरण\n\n*उदाहरण:*\nकमल रॉय\nबिजय रॉय\nटेल्को कॉलोनी, जामशेदपुर\n9876543210\nसाइबर थाना\nसोशल मीडिया हैक के संबंध में प्रश्न\n\nकृपया विवरण के साथ उत्तर दें।`,
         },
     };
 
@@ -822,8 +822,8 @@ async function getTrafficRulesInfo(language: 'english' | 'hindi'): Promise<Chatb
         }
 
         const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || '';
-        message += `\n📞 District Police (traffic queries): +919431706113\n`;
-        message += `📍 Location: https://www.google.com/maps?q=23.6310,85.5142\n\n`;
+        message += `\n📞 District Police (traffic queries): +919431706480\n`;
+        message += `📍 Location: https://www.google.com/maps?q=22.8046,86.2029\n\n`;
         message += `*Important Acts & Laws (Click to View):*\n`;
         message += `• Central Motor Vehicle Act, 1988:\n  🔗 ${baseUrl}/Moter%20Vehical/CENTRAL%20MOTOR%20VEHICLE%20ACT%201988.pdf\n`;
         message += `• Jharkhand MV (Amendment) Rules, 2021:\n  🔗 ${baseUrl}/Moter%20Vehical/Jharkhand_Motor_Vehicle_(amendment)Rule%2C2021.pdf\n`;
@@ -851,8 +851,8 @@ async function getTrafficRulesInfo(language: 'english' | 'hindi'): Promise<Chatb
         }
 
         const baseUrlHi = process.env.NEXT_PUBLIC_BASE_URL || '';
-        message += `\n📞 जिला पुलिस (यातायात संबंधी): +919431706113\n`;
-        message += `📍 स्थान: https://www.google.com/maps?q=23.6310,85.5142\n\n`;
+        message += `\n📞 जिला पुलिस (यातायात संबंधी): +919431706480\n`;
+        message += `📍 स्थान: https://www.google.com/maps?q=22.8046,86.2029\n\n`;
         message += `*महत्वपूर्ण अधिनियम और कानून (देखने के लिए क्लिक करें):*\n`;
         message += `• केंद्रीय मोटर वाहन अधिनियम, 1988:\n  🔗 ${baseUrlHi}/Moter%20Vehical/CENTRAL%20MOTOR%20VEHICLE%20ACT%201988.pdf\n`;
         message += `• झारखंड मोटर वाहन (संशोधन) नियम, 2021:\n  🔗 ${baseUrlHi}/Moter%20Vehical/Jharkhand_Motor_Vehicle_(amendment)Rule%2C2021.pdf\n`;
@@ -986,9 +986,9 @@ export async function handleLocationMessage(
 
     if (nearestStations.length === 0) {
         if (language === 'english') {
-            message = `📍 *No Police Station Found*\n\nIt seems you are currently outside the 10KM range of Ramgarh Police Stations. Please try again when you are within the district, or call *112* for emergencies.`;
+            message = `📍 *No Police Station Found*\n\nIt seems you are currently outside the 10KM range of Jamshedpur Police Stations. Please try again when you are within the district, or call *112* for emergencies.`;
         } else {
-            message = `📍 *कोई पुलिस स्टेशन नहीं मिला*\n\nऐसा लगता है कि आप वर्तमान में रामगढ़ पुलिस स्टेशनों की 10 किमी की सीमा से बाहर हैं। कृपया जिले में होने पर पुनः प्रयास करें, या आपातकालीन स्थिति के लिए *112* पर कॉल करें।`;
+            message = `📍 *कोई पुलिस स्टेशन नहीं मिला*\n\nऐसा लगता है कि आप वर्तमान में जामशेदपुर पुलिस स्टेशनों की 10 किमी की सीमा से बाहर हैं। कृपया जिले में होने पर पुनः प्रयास करें, या आपातकालीन स्थिति के लिए *112* पर कॉल करें।`;
         }
         return {
             type: 'text',

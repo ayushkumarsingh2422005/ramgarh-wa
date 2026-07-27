@@ -28,7 +28,7 @@ export default function PoliceStationForm({ initialData }: PoliceStationFormProp
         nameHindi: initialData?.nameHindi || '',
         address: initialData?.address || '',
         addressHindi: initialData?.addressHindi || '',
-        district: initialData?.district || 'Ramgarh',
+        district: initialData?.district || 'Jamshedpur',
         contactNumber: initialData?.contactNumber || '',
         inchargeName: initialData?.inchargeName || '',
         inchargeNameHindi: initialData?.inchargeNameHindi || '',
