@@ -41,7 +41,7 @@ const PoliceStationSchema = new Schema<IPoliceStation>(
         district: {
             type: String,
             required: true,
-            default: 'Jamshedpur',
+            default: 'East Singhbhum',
         },
         location: {
             type: {

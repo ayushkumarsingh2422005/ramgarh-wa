@@ -84,7 +84,7 @@ export async function processChatbotMessage(
         return {
             type: 'buttons',
             headerImageUrl: logoUrl,
-            bodyText: `*Welcome to Jamshedpur Police Official WhatsApp Chatbot*\n*जामशेदपुर पुलिस आधिकारिक व्हाट्सएप चैटबॉट में आपका स्वागत है*\n\n🚨 *Important Contacts / महत्वपूर्ण नंबर:*\n📞 Emergency / आपातकाल: 112\n📞 District Police (SSP Office) / जिला पुलिस (एसएसपी कार्यालय): +919431706480\n📞 Cyber Crime / साइबर अपराध: 1930\n📞 SSP Office (landline) / एसएसपी कार्यालय: 0657-2431006\n\nPlease select your official language:\nकृपया अपनी आधिकारिक भाषा चुनें:`,
+            bodyText: `*Welcome to Jamshedpur Police Official WhatsApp Chatbot*\n*जामशेदपुर पुलिस आधिकारिक व्हाट्सएप चैटबॉट में आपका स्वागत है*\n\n🚨 *Important Contacts / महत्वपूर्ण नंबर:*\n📞 Emergency / आपातकाल: 112\n📞 SSP Office / एसएसपी कार्यालय: +919431706480\n📞 DSP Traffic / डीएसपी यातायात: +919431706484\n📞 Cyber Police Station / साइबर थाना: +919430774631\n📞 Cyber Crime Helpline / साइबर अपराध: 1930\n📞 SSP Office (landline) / एसएसपी कार्यालय: 0657-2431006\n\nPlease select your official language:\nकृपया अपनी आधिकारिक भाषा चुनें:`,
             buttons: [
                 { id: 'lang_english', title: 'English' },
                 { id: 'lang_hindi', title: 'हिंदी' },
@@ -187,7 +187,7 @@ async function showDisclaimerAndContacts(
     phoneNumber: string,
     language: 'english' | 'hindi'
 ): Promise<ChatbotResponse> {
-    const stations = await PoliceStation.find({ isActive: true }).sort({ name: 1 }).limit(39);
+    const stations = await PoliceStation.find({ isActive: true }).sort({ name: 1 });
 
     let message = '';
 
@@ -822,7 +822,7 @@ async function getTrafficRulesInfo(language: 'english' | 'hindi'): Promise<Chatb
         }
 
         const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || '';
-        message += `\n📞 District Police (traffic queries): +919431706480\n`;
+        message += `\n📞 DSP Traffic / यातायात: +919431706484\n`;
         message += `📍 Location: https://www.google.com/maps?q=22.8046,86.2029\n\n`;
         message += `*Important Acts & Laws (Click to View):*\n`;
         message += `• Central Motor Vehicle Act, 1988:\n  🔗 ${baseUrl}/Moter%20Vehical/CENTRAL%20MOTOR%20VEHICLE%20ACT%201988.pdf\n`;
@@ -851,7 +851,7 @@ async function getTrafficRulesInfo(language: 'english' | 'hindi'): Promise<Chatb
         }
 
         const baseUrlHi = process.env.NEXT_PUBLIC_BASE_URL || '';
-        message += `\n📞 जिला पुलिस (यातायात संबंधी): +919431706480\n`;
+        message += `\n📞 डीएसपी यातायात: +919431706484\n`;
         message += `📍 स्थान: https://www.google.com/maps?q=22.8046,86.2029\n\n`;
         message += `*महत्वपूर्ण अधिनियम और कानून (देखने के लिए क्लिक करें):*\n`;
         message += `• केंद्रीय मोटर वाहन अधिनियम, 1988:\n  🔗 ${baseUrlHi}/Moter%20Vehical/CENTRAL%20MOTOR%20VEHICLE%20ACT%201988.pdf\n`;
